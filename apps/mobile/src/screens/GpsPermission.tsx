@@ -42,7 +42,13 @@ export function GpsPermission({
     // scrolls instead of running off it.
     <ScrollView
       style={styles.overlay}
-      contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + 10 }]}
+      contentContainerStyle={[
+        styles.content,
+        {
+          paddingTop: insets.top + theme.logoGap + theme.logoHeight + 12,
+          paddingBottom: insets.bottom + 10,
+        },
+      ]}
     >
       <Modal>
         <Diamond name="gps" searching={status === "requesting"} />
@@ -79,12 +85,7 @@ export function GpsPermission({
 
 const styles = StyleSheet.create({
   overlay: { ...StyleSheet.absoluteFill, backgroundImage: theme.fade },
-  content: {
-    flexGrow: 1,
-    justifyContent: "flex-end",
-    paddingTop: theme.logoTop + theme.logoHeight + 12,
-    paddingHorizontal: 10,
-  },
+  content: { flexGrow: 1, justifyContent: "flex-end", paddingHorizontal: 10 },
   error: { marginTop: 12, fontSize: 14, color: theme.text, textAlign: "left" },
   version: {
     marginTop: 14,

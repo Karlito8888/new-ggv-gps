@@ -53,19 +53,16 @@ config: the `apps/mobile/**` override ports `eslint-config-expo` (rules, React N
 - **Village snapshot** (`assets/data/village-snapshot.json`): blocks and lots with coordinates,
   so Welcome works offline. Regenerate with `vp run snapshot:lots` (reads the same two public
   Convex queries as web). OSRM stays online; offline falls back to the direct line.
-- **Block and lot selectors** (`src/select/`) are the web `<select>` of `WelcomeOverlay`: the
-  closed field is React Native with the `.welcome-select` values (`SelectField.tsx`), and the
-  menu it opens is native through `@expo/ui`, a Compose `DropdownMenu` on Android
-  (`Select.android.tsx`) and a SwiftUI `Menu` on iOS (`Select.ios.tsx`), both taking the field as
-  trigger via `RNHostView matchContents={{ vertical: true }}` (width from the host, height from
-  the field). `Select.d.ts` gives `tsc` the platform-resolved module. Placeholder and `enabled`
-  conditions copy the web line for line; the placeholder is never an option. Android menu facts,
-  from the shipped `DropdownMenu.kt`: the `modifiers` prop lands on the trigger `Box`, not the
-  menu; Material sizes the menu on its content's intrinsic width (a `fillMaxWidth` there is
-  zero), so the items `Column` gets a fixed `width` measured on the outer `View`; Material drops
-  the menu below the field only if it fits above the navigation bar, else centres it on the
-  field, which is why `MENU_HEIGHT` is 200 dp.
-  A Compose `Host` follows the device colour scheme unless `colorScheme="light"`. iOS not yet seen.
+- **Block and lot selectors** (`src/select/`) are the web `<select>` of `WelcomeOverlay`: a
+  caption (`SelectField.tsx`, hidden from screen readers) above the platform's native picker
+  through `@expo/ui`: Material 3 `ExposedDropdownMenuBox` with a read-only `TextField` on Android
+  (`Select.android.tsx`), SwiftUI `Picker` in menu style on iOS (`Select.ios.tsx`).
+  `Select.d.ts` gives `tsc` the platform-resolved module. Placeholder and `enabled` conditions
+  copy the web line for line; the placeholder is never an option (Compose placeholder on
+  Android, a disabled row while empty on iOS). The Android menu takes the field's width and its
+  height is `min(MENU_HEIGHT 200 dp, rows)`, so Material keeps it below the field above the
+  navigation bar. A Compose `Host` follows the device colour scheme unless `colorScheme="light"`.
+  iOS not yet seen.
 - **Metro in this monorepo** serves bundles under `/apps/mobile/…`: fetch the launch URL from
   the manifest (`curl -H "expo-platform: android" localhost:<port>/ | jq .launchAsset.url`), not
   `/index.bundle`. Use a dedicated port (`expo start --dev-client --port 8082`): other projects on

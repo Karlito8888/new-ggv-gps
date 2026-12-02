@@ -9,7 +9,6 @@ import {
   type Destination,
 } from "@ggv/shared";
 import { Select } from "../select/Select";
-import { SHADOW_ROOM } from "../select/SelectField";
 import { theme } from "../theme";
 import { Button, Eyebrow, Link, Modal, Title } from "../ui";
 import { villageSnapshot } from "../villageSnapshot";
@@ -36,7 +35,15 @@ export function Welcome({
       : COPY.welcome.selectLot;
 
   return (
-    <View style={[styles.overlay, { paddingBottom: insets.bottom + 10 }]}>
+    <View
+      style={[
+        styles.overlay,
+        {
+          paddingTop: insets.top + theme.logoGap + theme.logoHeight + 12,
+          paddingBottom: insets.bottom + 10,
+        },
+      ]}
+    >
       {/* The map shows behind the card: its credit, just above the card (OSMF guideline). */}
       <View style={styles.mapCredit}>
         <Text>
@@ -96,10 +103,9 @@ const styles = StyleSheet.create({
     backgroundImage: theme.fade,
     justifyContent: "flex-end",
     paddingHorizontal: 10,
-    paddingTop: theme.logoTop + theme.logoHeight + 12,
   },
-  // `.welcome-plates`: one plate is full width, two share the row.
-  plates: { flexDirection: "row", gap: 10, marginTop: 20, marginBottom: -SHADOW_ROOM },
+  // `.welcome-plates`: one field is full width, two share the row.
+  plates: { flexDirection: "row", gap: 10, marginTop: 20 },
   plate: { flex: 1 },
   // `.route-note`
   note: { marginTop: 14, fontSize: 12.5, lineHeight: 18, color: theme.muted, textAlign: "center" },

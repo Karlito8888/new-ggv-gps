@@ -11,7 +11,7 @@ import {
   type CameraRef,
   type LayerSpecification,
 } from "@maplibre/maplibre-react-native";
-import { SafeAreaProvider } from "react-native-safe-area-context";
+import { SafeAreaProvider, useSafeAreaInsets } from "react-native-safe-area-context";
 import { useKeepAwake } from "expo-keep-awake";
 import { useAudioPlayer } from "expo-audio";
 import * as Haptics from "expo-haptics";
@@ -86,6 +86,7 @@ function Root({ assets }: { assets: MapAssetUrls }) {
   const [mapReady, setMapReady] = useState(false);
   const [routeLine, setRouteLine] = useState<RouteGeometry | null>(null);
   const cameraRef = useRef<CameraRef>(null);
+  const insets = useSafeAreaInsets();
   const panListeners = useRef(new Set<() => void>());
 
   const { userLocation, active: gpsOn, start, stop: stopLocation } = useDeviceLocation();
@@ -219,13 +220,23 @@ function Root({ assets }: { assets: MapAssetUrls }) {
           </Marker>
         ) : null}
         {navigating && destination ? (
-          <Marker lngLat={destination.coordinates} anchor="center">
-            <View style={styles.destDot} />
+          // Tip on the destination: the rotated pin's lower corner meets the box's bottom edge.
+          <Marker lngLat={destination.coordinates} anchor="bottom">
+            <View style={styles.destBox}>
+              <View style={styles.destPin}>
+                <View style={styles.destCentre} />
+              </View>
+            </View>
           </Marker>
         ) : null}
       </Map>
 
       {navigating ? <NavigationKeepAwake /> : null}
+      {/* Paper under the status bar, so the clock never sits on map labels; before the overlays,
+          which draw over it. */}
+      {navigating ? (
+        <View pointerEvents="none" style={[styles.statusFade, { height: insets.top * 2 }]} />
+      ) : null}
 
       {navState === "gps-permission" ? (
         <GpsPermission isMapReady={mapReady} start={start} onContinue={flow.showWelcome} />
@@ -261,7 +272,7 @@ function Root({ assets }: { assets: MapAssetUrls }) {
       {/* After the overlays, so their paper fade never covers it; the turn sign and the arrival
           card take its place while navigating. */}
       {!navigating ? (
-        <View pointerEvents="none" style={styles.logo}>
+        <View pointerEvents="none" style={[styles.logo, { top: insets.top + theme.logoGap }]}>
           <Image source={LOGO} style={styles.logoImage} resizeMode="contain" />
         </View>
       ) : null}
@@ -353,7 +364,6 @@ const styles = StyleSheet.create({
   },
   logo: {
     position: "absolute",
-    top: theme.logoTop,
     alignSelf: "center",
     paddingVertical: 6,
     paddingHorizontal: 12,
@@ -387,12 +397,21 @@ const styles = StyleSheet.create({
     borderRightColor: "transparent",
     borderBottomColor: ROUTE_LINE_PAINT["line-color"],
   },
-  destDot: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    backgroundColor: theme.error,
+  statusFade: { position: "absolute", top: 0, left: 0, right: 0, backgroundImage: theme.fadeTop },
+  // The web `.dest-marker-pin`: a sun teardrop in a sign-green rim, point down. The sun alone is
+  // 1.0:1 on #ccc land; the green rim carries the contrast (4.8:1 or more on every basemap fill).
+  destBox: { width: 42, height: 42, alignItems: "center", justifyContent: "center" },
+  destPin: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    borderBottomLeftRadius: 0,
+    backgroundColor: theme.sun,
     borderWidth: 3,
-    borderColor: "#fff",
+    borderColor: theme.cta,
+    alignItems: "center",
+    justifyContent: "center",
+    transform: [{ rotate: "-45deg" }],
   },
+  destCentre: { width: 10, height: 10, borderRadius: 5, backgroundColor: theme.cta },
 });
