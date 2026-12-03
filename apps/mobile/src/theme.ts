@@ -25,9 +25,10 @@ export const theme = {
   signRule: "rgba(255,255,255,0.9)",
   /** The basemap `background` layer: the page before tiles draw. */
   map: "#cccccc",
-  error: "#ef4444",
   /** The paper fade behind every bottom card. */
   fade: "linear-gradient(to top, rgba(247,245,240,0.9) 20%, rgba(247,245,240,0) 58%)",
+  /** The same paper, under the status bar while navigating: solid over the top half, then out. */
+  fadeTop: "linear-gradient(to bottom, rgba(247,245,240,0.9) 50%, rgba(247,245,240,0) 100%)",
   shadow: {
     card: "0 24px 60px -16px rgba(40,36,20,0.4)",
     chip: "0 6px 16px rgba(40,36,20,0.16)",
@@ -39,7 +40,8 @@ export const theme = {
   radiusPill: 999,
   /** Madimi One: titles, buttons, numbers. Body text and fields use the system face. */
   font: "Madimi One",
-  /** The logo chip sits at the top centre; overlays stack below it. Hidden while navigating. */
-  logoTop: 48,
+  /** The logo chip sits this far below the safe-area top; overlays stack below it. Hidden while
+   *  navigating. */
+  logoGap: 8,
   logoHeight: 44,
 } as const;

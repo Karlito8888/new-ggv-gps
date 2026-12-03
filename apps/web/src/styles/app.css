@@ -1078,17 +1078,18 @@ textarea {
    MAP MARKERS
    =================================================================== */
 
-/* Custom user location arrow marker (navigation mode) */
+/* Custom user location arrow marker (navigation mode), in the route's sign green */
 .user-location-arrow {
   width: 24px;
   height: 24px;
-  background: #4285f4;
+  background: var(--ggv-color-cta);
   clip-path: polygon(50% 0%, 100% 100%, 50% 75%, 0% 100%);
   border: none;
   filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.4));
 }
 
-/* Custom destination marker — pin with pulse animation */
+/* Destination pin: a sun fill (1.0:1 on #ccc land, so it never carries the contrast alone) in a
+   sign-green rim and centre (4.8:1 or more on every basemap fill, 5.0:1 against the sun). */
 .dest-marker-container {
   position: relative;
   width: 30px;
@@ -1098,8 +1099,8 @@ textarea {
 .dest-marker-pin {
   width: 30px;
   height: 30px;
-  background: #ea4335;
-  border: 3px solid #fff;
+  background: var(--ggv-color-secondary);
+  border: 3px solid var(--ggv-color-cta);
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
   position: absolute;
@@ -1112,7 +1113,7 @@ textarea {
   content: "";
   width: 10px;
   height: 10px;
-  background: #fff;
+  background: var(--ggv-color-cta);
   border-radius: 50%;
   position: absolute;
   top: 50%;
@@ -1132,12 +1133,12 @@ textarea {
 
 @keyframes dest-pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(234, 67, 53, 0.5);
+    box-shadow: 0 0 0 0 rgba(31, 90, 46, 0.5);
   }
   70% {
-    box-shadow: 0 0 0 18px rgba(234, 67, 53, 0);
+    box-shadow: 0 0 0 18px rgba(31, 90, 46, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(234, 67, 53, 0);
+    box-shadow: 0 0 0 0 rgba(31, 90, 46, 0);
   }
 }
