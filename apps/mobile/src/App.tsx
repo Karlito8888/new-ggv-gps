@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Image, Linking, Platform, StyleSheet, View } from "react-native";
+import { Image, Linking, Platform, StatusBar, StyleSheet, View } from "react-native";
 import Constants from "expo-constants";
 import {
   Camera,
@@ -345,9 +345,13 @@ function UpdateRequired() {
 
 function App() {
   return (
-    <Sentry.ErrorBoundary fallback={({ resetError }) => <ErrorFallback onRetry={resetError} />}>
-      <AppContent />
-    </Sentry.ErrorBoundary>
+    <>
+      {/* Every screen is light (paper, light map); Android draws white icons by default. */}
+      <StatusBar barStyle="dark-content" />
+      <Sentry.ErrorBoundary fallback={({ resetError }) => <ErrorFallback onRetry={resetError} />}>
+        <AppContent />
+      </Sentry.ErrorBoundary>
+    </>
   );
 }
 
