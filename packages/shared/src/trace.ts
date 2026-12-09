@@ -10,8 +10,8 @@
  * appelé. Le web l'appelle en DEV ou avec `?trace=1` (`apps/web/src/main.tsx`), et expose le
  * tableau sur `window.__trace`.
  *
- * Capture, l'onglet encore ouvert (protocole complet dans `AGENTS.md` § « Mesurer sur le
- * téléphone ») :
+ * Capture, l'onglet encore ouvert (protocole complet dans `docs/agents/verification.md`,
+ * § « Measuring on the phone ») :
  *
  * ```js
  * await Bun.write("/tmp/trace.json", JSON.stringify(await tab.evaluate(() => window.__trace)));

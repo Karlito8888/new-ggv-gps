@@ -5,7 +5,7 @@
  *
  *   vp run snapshot:lots
  *
- * Reads the same two public Convex queries as the web app (see AGENTS.md § Backend externe).
+ * Reads the same two public Convex queries as the web app (see docs/agents/backend-and-routing.md).
  */
 import { writeFileSync } from "node:fs";
 import { ConvexHttpClient } from "convex/browser";

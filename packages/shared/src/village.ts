@@ -2,7 +2,7 @@
 
 export const VILLAGE_CENTER: [number, number] = [120.95134859887523, 14.347872973134175];
 
-/** Village exit (from AGENTS.md). */
+/** Village exit. */
 export const VILLAGE_EXIT: [number, number] = [120.951863, 14.35098];
 
 /** Village bounds + margin (limits tile loading). */
