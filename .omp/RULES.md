@@ -1,8 +1,8 @@
 # new-ggv-gps rules
 
 Hard requirements of this repository, carried on every request and by every subagent.
-The reasons, the layout and the measurements are in the root `AGENTS.md`, which subagents
-do not receive: read it by path.
+The commands and the reasons are in the root `AGENTS.md` and `docs/agents/*.md`, which
+subagents do not receive: read them by path.
 
 - **A native change never ships as an update.** New native module, config plugin or SDK
   bump: `version` bump and new builds. An update that changes a map file also bumps
