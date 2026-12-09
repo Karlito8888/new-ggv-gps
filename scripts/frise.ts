@@ -10,8 +10,8 @@
  * voie et l'axe en millisecondes, donc un chevauchement se voit au lieu de se déduire.
  *
  * **Ce que ça ne fait pas.** Aucune lecture réseau, aucune écriture hors de son dossier de
- * sortie. L'entrée est la capture faite depuis le téléphone (voir `AGENTS.md` § « Mesurer sur
- * le téléphone ») :
+ * sortie. L'entrée est la capture faite depuis le téléphone (voir `docs/agents/verification.md`,
+ * § « Measuring on the phone ») :
  *
  * ```bash
  * bun scripts/frise.ts --in=/tmp/trace.json     # → frise-out/frise.html
@@ -226,7 +226,7 @@ document.getElementById('chiffres').innerHTML = [
 document.getElementById('avertBureau').innerHTML = fixes.length < 5
   ? '<div class="avert rouge">Moins de cinq fixes GPS : cette capture ne reproduit pas la ' +
     'navigation. Un run de bureau sans pilote GPS injecté trace la route sans peine et ne prouve ' +
-    '<b>rien</b> — voir <code>AGENTS.md</code> § « Mesurer sur le téléphone ».</div>'
+    '<b>rien</b> — voir <code>docs/agents/verification.md</code> § « Measuring on the phone ».</div>'
   : '';
 
 const H_VOIE = 26, MARGE_G = 130, MARGE_H = 10, MARGE_B = 24;
