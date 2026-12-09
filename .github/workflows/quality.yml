@@ -11,7 +11,7 @@ env:
 
 jobs:
   quality:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, new-ggv-gps]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
@@ -24,12 +24,11 @@ jobs:
       - run: vp run gate
 
   semgrep:
-    runs-on: ubuntu-latest
-    container:
-      image: semgrep/semgrep:1.180.0@sha256:529ee8a277ec8adc5b534d7c74eea0a47e9de21d62852b6ba7ac6ba9566845c3
+    runs-on: [self-hosted, new-ggv-gps]
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: astral-sh/setup-uv@fac544c07dec837d0ccb6301d7b5580bf5edae39 # v8.2.0
 
       # Excluded rule: `minimumReleaseAge` is deliberately absent from bunfig.toml.
       - name: Run Semgrep
-        run: semgrep scan --config p/owasp-top-ten --config p/security-audit --config p/typescript --config p/react --exclude-rule package_managers.bun.bun-missing-minimum-release-age.bun-missing-minimum-release-age --error
+        run: uvx semgrep@1.180.0 scan --config p/owasp-top-ten --config p/security-audit --config p/typescript --config p/react --exclude-rule package_managers.bun.bun-missing-minimum-release-age.bun-missing-minimum-release-age --error
