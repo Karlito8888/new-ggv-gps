@@ -21,8 +21,8 @@ dashboard (Settings > Build).
   `not_found_handling: "single-page-application"`; `apps/web/public/_headers` carries the security
   headers and the `immutable` cache of `/assets/*` and `/tiles/*`. The HTTP to HTTPS redirect and HSTS
   (6 months, no subdomains) are zone settings, not files of this repo.
-- `quality.yml` runs the gate plus a Semgrep scan (`p/owasp-top-ten`, `p/security-audit`,
-  `p/typescript`, `p/react`) on every push and PR to `main`.
+- `.vite-hooks/pre-push` runs `vp run gate` plus a Semgrep scan (`p/owasp-top-ten`,
+  `p/security-audit`, `p/typescript`, `p/react`) on every push.
 
 `/tiles/*` goes through a Worker script, nothing else does. Workers static assets answer a `Range`
 request with `200` and the whole file (developers.cloudflare.com, Static Assets, Billing and
@@ -34,10 +34,10 @@ Without the Worker, every visit the service worker does not yet control loses th
 requests are free; only tile reads invoke the Worker and count against the plan's daily request
 quota.
 
-CI credentials: GitHub secret `CLOUDFLARE_API_TOKEN` (token `charlesbourgault-setup-deploy`, the one
-charlesbourgault-website deploys with, `CHARLESBOURGAULT_CLOUDFLARE_API_TOKEN` in
-`~/.config/omp-secrets.env`) and variable `CLOUDFLARE_ACCOUNT_ID`. On this workstation the ambient
-`CLOUDFLARE_API_TOKEN` is another token (`myggv-zone-dns`): a local deploy sets both:
+Deploy credentials: token `charlesbourgault-setup-deploy` (the one charlesbourgault-website deploys
+with, `CHARLESBOURGAULT_CLOUDFLARE_API_TOKEN` in `~/.config/omp-secrets.env`) and account
+`18c8ae8a5d2ecced60a363bba044c702`. On this workstation the ambient `CLOUDFLARE_API_TOKEN` is
+another token (`myggv-zone-dns`): a local deploy sets both:
 
 ```bash
 cd apps/web && CLOUDFLARE_API_TOKEN="$CHARLESBOURGAULT_CLOUDFLARE_API_TOKEN" \

@@ -1,0 +1,6 @@
+# Pre-push: the gate and Semgrep `.github/workflows/quality.yml` ran on push to main.
+# The Vite+ dispatcher runs this file with `sh -e` from the repository root.
+# @see https://viteplus.dev/guide/commit-hooks.md
+set -e
+vp run gate
+uvx semgrep@1.180.0 scan --config p/owasp-top-ten --config p/security-audit --config p/typescript --config p/react --exclude-rule package_managers.bun.bun-missing-minimum-release-age.bun-missing-minimum-release-age --error

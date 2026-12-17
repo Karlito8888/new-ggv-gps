@@ -19,7 +19,7 @@ Hard requirements are in `.omp/RULES.md` (the only file subagents receive). Read
 
 - A `src/...` path without a prefix lives in `apps/web/src/`.
 - `apps/web` deploys to Cloudflare Workers on pushes to `main` that touch `apps/web`,
-  `packages/shared`, `package.json`, `bun.lock`, `bunfig.toml` or the deploy workflow.
+  `packages/shared`, `package.json`, `bun.lock` or `bunfig.toml`.
 - Vite+ (`vite-plus`, `vp`) pins Vite, Rolldown, Vitest, Oxlint and Oxfmt. The root `vite.config.ts`
   holds the `lint` and `fmt` blocks for the whole repo, mobile included (its `apps/mobile/**` override
   ports `eslint-config-expo`, with `eslint-plugin-expo` and `eslint-plugin-react-hooks` for
