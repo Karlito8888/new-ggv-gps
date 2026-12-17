@@ -50,7 +50,7 @@ production. The contract is also written in the guard table at the top of `conve
 Keep the names in sync if either query changes contract.
 
 `VITE_CONVEX_URL` points at myggv's production deployment (`apps/web/.env.production`, committed:
-an endpoint URL, not a secret). The CI build (`deploy.yml`) loads it without a GitHub variable.
+an endpoint URL, not a secret). The Workers Builds build loads it without a build variable.
 
 ## Navigation state machine: 4 states
 

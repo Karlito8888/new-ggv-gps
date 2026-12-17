@@ -5,9 +5,14 @@ Read when deploying `apps/web`, touching `wrangler.jsonc`, `rangeWorker.ts`, `sw
 
 ## Deployment
 
-`deploy.yml` (push to `main` touching `apps/web`, `packages/shared`, `package.json`, `bun.lock`,
-`bunfig.toml` or the workflow itself): gate, `vp run build`, `vpx wrangler@4.158.0 deploy` from
-`apps/web`, then a step that polls production until it serves the `index-*.js` this run built.
+Cloudflare Workers Builds on a push to `main` touching `apps/web`, `packages/shared`,
+`package.json`, `bun.lock` or `bunfig.toml` (build watch paths). Root directory `/apps/web`,
+build variable `SKIP_DEPENDENCY_INSTALL=1`, build
+`cd ../.. && vp install --frozen-lockfile && vp run gate && vp run build`, deploy
+`vpx wrangler@4.158.0 deploy` (npx refuses the `devEngines` Bun pin). Settings live in the
+dashboard (Settings > Build).
+
+- Rebuild without a commit: `curl -X POST "$MYGGVGPS_DEPLOY_HOOK"` (`~/.config/omp-secrets.env`).
 
 - The host is the Cloudflare Worker `myggvgps` (account `cb.dweb49@gmail.com`, id
   `18c8ae8a5d2ecced60a363bba044c702`) on the custom domain `myggvgps.charlesbourgault.com`, in the
